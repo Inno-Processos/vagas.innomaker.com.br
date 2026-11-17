@@ -8,8 +8,8 @@
 | 5.1.1 RH recebe automaticamente | E-mail para o RH + item em **Solicitações** |
 | 5.1.2 Análise inicial | **Solicitações** → "Ver todos os dados" |
 | 5.1.3 Reunião de alinhamento | Manual; se precisar mudar algo, **Recusar com alteração** (o gestor corrige e reenvia pelo painel). Depois de enviada, a solicitação só pode ser alterada assim |
-| 5.1.4 Financeiro e Engenharia | Manual, antes de aprovar (lembrete no diálogo) |
-| 5.1.5 Decisão | **Aprovar** → **Criar vaga** (formulário já preenchido) → publicada no site; ou **Recusar** (encerra, com motivo) |
+| 5.1.4 Financeiro e Engenharia | Alinhamento manual, fora do sistema, antes da aprovação pelo RH (lembrete no diálogo). Não há aprovação eletrônica separada dessas áreas |
+| 5.1.5 Decisão | **Aprovar** → **Criar vaga** (formulário já preenchido) → salvar como **Rascunho**, concluir o checklist de preparação e mudar para **Aberta** para publicar; ou **Recusar** (encerra, com motivo) |
 
 ## RHC-PROC-2026-001 — Etapas de contratação
 
@@ -17,7 +17,7 @@
 |---|---|
 | 5.2 Criar e divulgar a vaga | **Vagas**: salvar como Rascunho, concluir o checklist de preparação e depois mudar para Aberta. Planilhas e divulgação são confirmadas manualmente; copiar link público |
 | Preparação antes da abertura | Checklist de acompanhante/treinamento, testes (competências, critérios, tempo/local, materiais e avaliadores) e planilhas/marketing/canais. Cada grupo tem observações, responsáveis/links e anexos próprios opcionais. Não se aplica exige justificativa. O backend bloqueia a abertura com pendências |
-| 5.3 Receber inscrições | Site público; currículo no R2; candidato recebe senha da Área do candidato |
+| 5.3 Receber inscrições | Site público; currículo no armazenamento local em `data/arquivos/` (ou no diretório definido por `DATA_DIR`), acessível pela API com verificação de permissão; candidato recebe senha da Área do candidato |
 | 5.4–5.6 Entrevistas, testes, gestor | **Vaga → Candidatos → Registrar** em cada etapa. Aprovar com mensagem personalizada; reprovar exige motivo (feedback). E-mail opcional ao candidato. O gerente vê os candidatos da sua vaga |
 | 5.7 Selecionar o candidato | Todas as etapas aprovadas → "Aprovado no processo" |
 | 5.8 Encaminhar para contratação | **Enviar proposta** no candidato |

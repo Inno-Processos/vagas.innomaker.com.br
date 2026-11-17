@@ -58,9 +58,12 @@ export function hojeISO(deslocDias) {
 }
 
 export function somarAnos(iso, anos) {
-  const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if (!m) return "";
-  return String(+m[1] + anos) + "-" + m[2] + "-" + m[3];
+  if (!ehDataISO(iso) || !Number.isInteger(anos)) return "";
+  const ano = Number(iso.slice(0, 4)) + anos;
+  if (ano < 1 || ano > 9999) return "";
+  const aniversario = String(ano).padStart(4, "0") + iso.slice(4);
+  // Em ano não bissexto, mantém o aniversário no último dia de fevereiro.
+  return ehDataISO(aniversario) ? aniversario : aniversario.slice(0, 8) + "28";
 }
 
 export function dataBR(iso) {
@@ -75,7 +78,14 @@ export function dataHoraBR(iso) {
   return new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" }).format(d);
 }
 
-export const ehDataISO = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ""));
+export function ehDataISO(s) {
+  if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const [ano, mes, dia] = s.split("-").map(Number);
+  if (ano < 1 || mes < 1 || mes > 12 || dia < 1) return false;
+  const bissexto = ano % 4 === 0 && (ano % 100 !== 0 || ano % 400 === 0);
+  const dias = [31, bissexto ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  return dia <= dias[mes - 1];
+}
 
 export function emailValido(s) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s || "").trim());

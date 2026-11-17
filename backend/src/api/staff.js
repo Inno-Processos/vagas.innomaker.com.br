@@ -951,6 +951,16 @@ async function funcAtualizar(env, ctx, b, u) {
     if (CAMPOS_FUNC_DATA.indexOf(k) >= 0 && v && !ehDataISO(v)) throw new ErroApi("Data inválida.");
     sets.push(k + " = ?"); vals.push(v);
   });
+  // Edições parciais também precisam respeitar a data já salva do outro extremo.
+  for (const [inicio, fim, rotulo] of [
+    ["data_efetivacao", "data_final_contrato", "contrato"],
+    ["data_inicial_bolsa", "data_final_bolsa", "outra bolsa"]
+  ]) {
+    if (b[inicio] === undefined && b[fim] === undefined) continue;
+    const de = b[inicio] === undefined ? f[inicio] : texto(b[inicio], 3000);
+    const ate = b[fim] === undefined ? f[fim] : texto(b[fim], 3000);
+    if (de && ate && ate < de) throw new ErroApi("O fim do período de " + rotulo + " não pode ser antes do início.");
+  }
   // salário bruto = bolsa Innomaker + outra bolsa
   if (b.bolsa_innomaker !== undefined || b.bolsa_valor !== undefined) {
     const inno = b.bolsa_innomaker !== undefined ? texto(b.bolsa_innomaker, 120) : f.bolsa_innomaker;
@@ -961,6 +971,9 @@ async function funcAtualizar(env, ctx, b, u) {
   if (b.dados && typeof b.dados === "object") {
     const atual = parseJson(f.dados, {});
     CAMPOS_DADOS.forEach(k => { if (b.dados[k] !== undefined) atual[k] = texto(b.dados[k], k === "resumo" ? 2000 : 300); });
+    if (b.dados.data_nascimento !== undefined && atual.data_nascimento && !ehDataISO(atual.data_nascimento)) {
+      throw new ErroApi("Data de nascimento inválida.");
+    }
     sets.push("dados = ?"); vals.push(JSON.stringify(atual));
   }
   if (b.data_final_contrato !== undefined && b.data_final_contrato !== f.data_final_contrato) {
